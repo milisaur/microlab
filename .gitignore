@@ -7,21 +7,24 @@ target/
 
 # Python
 __pycache__/
-.venv/
 *.pyc
+.venv/
+.pytest_cache/
 
-# C
+# C and C++
 *.o
 *.out
+build/
 
 # Nix
 result
+result-*
 .direnv/
 
 # Editors
 .idea/
-.vscode/
 *.swp
+*.swo
 
-# Local files
+# Local configuration
 .env

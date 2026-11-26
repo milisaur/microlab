@@ -1,14 +1,11 @@
 {
-  description = "MicroLab development environment";
+  description = "MicroLab - Personal experimentation laboratory";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-  }: let
+  outputs = {nixpkgs, ...}: let
     system = "x86_64-linux";
     pkgs = import nixpkgs {inherit system;};
   in {
@@ -29,24 +26,30 @@
         (python3.withPackages (ps:
           with ps; [
             numpy
-            matplotlib
             sympy
+            scipy
+            matplotlib
           ]))
 
-        # C and systems programming
+        # C and C++
         gcc
         gnumake
         gdb
 
-        # Development tools
+        # Engineering tools
         git
         gh
         pkg-config
         hyperfine
+        jq
+
+        # Mathematics documentation
+        pandoc
       ];
 
       shellHook = ''
-        echo "MicroLab development environment"
+        echo "Welcome to MicroLab."
+        echo "Explore. Build. Learn."
       '';
     };
   };
