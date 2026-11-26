@@ -1,0 +1,27 @@
+# Java
+*.class
+target/
+
+# Rust
+target/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# C
+*.o
+*.out
+
+# Nix
+result
+.direnv/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Local files
+.env
